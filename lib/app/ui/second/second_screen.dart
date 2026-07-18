@@ -17,7 +17,11 @@ class SecondScreen extends StatelessWidget {
         title: const Text('Second Screen'),
         leading: IconButton(
           onPressed: Get.back,
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18),
+          icon: const Icon(
+            Icons.arrow_back_ios_new_rounded,
+            size: 18,
+            color: Color(0xFF2D6A88),
+          ),
         ),
       ),
       body: Padding(

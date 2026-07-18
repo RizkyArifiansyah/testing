@@ -14,7 +14,7 @@
 
 ## Prasyarat
 
-- Flutter SDK 3.9.x atau yang kompatibel
+- Flutter SDK 3.35.3 atau yang kompatibel
 - Dart SDK bawaan Flutter
 - Android Studio, VS Code, atau editor lain yang mendukung Flutter
 
@@ -74,13 +74,6 @@ Aplikasi mengambil data user dari endpoint ReqRes:
 https://reqres.in/api/users
 ```
 
-## Testing
-
-Jalankan test Flutter dengan:
-
-```bash
-flutter test
-```
 
 ## Catatan
 

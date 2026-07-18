@@ -15,7 +15,11 @@ class ThirdScreen extends GetView<UsersController> {
         title: const Text('Third Screen'),
         leading: IconButton(
           onPressed: Get.back,
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18),
+          icon: const Icon(
+            Icons.arrow_back_ios_new_rounded,
+            size: 18,
+            color: Color(0xFF2D6A88),
+          ),
         ),
       ),
       body: Obx(() {
@@ -23,54 +27,70 @@ class ThirdScreen extends GetView<UsersController> {
           return const Center(child: CircularProgressIndicator());
         }
 
-        if (controller.errorMessage.value != null && controller.users.isEmpty) {
-          return _StatusState(
-            title: 'Unable to load users',
-            message: controller.errorMessage.value ?? 'Unknown error',
-            actionLabel: 'Retry',
-            onPressed: controller.loadFirstPage,
-          );
-        }
-
-        if (controller.users.isEmpty) {
-          return _StatusState(
-            title: 'No users found',
-            message: 'Try refreshing to load data again.',
-            actionLabel: 'Refresh',
-            onPressed: controller.refreshUsers,
-          );
-        }
-
         return RefreshIndicator(
           onRefresh: controller.refreshUsers,
-          child: ListView.separated(
-            controller: controller.scrollController,
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            itemCount:
-                controller.users.length +
-                (controller.isLoadingMore.value ? 1 : 0),
-            separatorBuilder: (_, __) =>
-                const Divider(height: 1, indent: 88, endIndent: 24),
-            itemBuilder: (context, index) {
-              if (index >= controller.users.length) {
-                return const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 18),
-                  child: Center(
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  ),
-                );
-              }
-
-              final user = controller.users[index];
-              return _UserTile(
-                user: user,
-                onTap: () => controller.selectUser(user),
-              );
-            },
-          ),
+          child: _buildBody(),
         );
       }),
+    );
+  }
+
+  Widget _buildBody() {
+    if (controller.errorMessage.value != null && controller.users.isEmpty) {
+      return ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.all(24),
+        children: [
+          SizedBox(
+            height: MediaQuery.of(Get.context!).size.height - 180,
+            child: _StatusState(
+              title: 'Unable to load users',
+              message: controller.errorMessage.value ?? 'Unknown error',
+              actionLabel: 'Retry',
+              onPressed: controller.loadFirstPage,
+            ),
+          ),
+        ],
+      );
+    }
+
+    if (controller.users.isEmpty) {
+      return ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.all(24),
+        children: [
+          SizedBox(
+            height: 360,
+            child: _StatusState(
+              title: 'No users found',
+              message: 'Try pulling down to refresh the data.',
+              actionLabel: 'Refresh',
+              onPressed: controller.refreshUsers,
+            ),
+          ),
+        ],
+      );
+    }
+
+    return ListView.separated(
+      controller: controller.scrollController,
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      itemCount:
+          controller.users.length + (controller.isLoadingMore.value ? 1 : 0),
+      separatorBuilder: (_, __) =>
+          const Divider(height: 1, indent: 88, endIndent: 24),
+      itemBuilder: (context, index) {
+        if (index >= controller.users.length) {
+          return const Padding(
+            padding: EdgeInsets.symmetric(vertical: 18),
+            child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+          );
+        }
+
+        final user = controller.users[index];
+        return _UserTile(user: user, onTap: () => controller.selectUser(user));
+      },
     );
   }
 }
